@@ -1,0 +1,3 @@
+CREATE USER IF NOT EXISTS 'mandich-dev'@'172.26.0.%' IDENTIFIED BY '';
+GRANT ALL PRIVILEGES ON `mandich-dev`.* TO 'mandich-dev'@'172.26.0.%';
+FLUSH PRIVILEGES;
