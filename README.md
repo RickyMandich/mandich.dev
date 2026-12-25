@@ -17,7 +17,9 @@ composer run dev
 
 ### A cosa serve
 
-**Hexmire** è il nome d'arte con cui vengono firmati i progetti. `public/main-logo.svg` è la sua cornice: un esagono aperto in basso, con la scritta HEXMIRE alla base e il centro vuoto. In quel vuoto ogni sito mette il proprio simbolo: il risultato è il logo vero e proprio del sito, riconoscibile come suo e insieme riconducibile a Hexmire.
+`public/main-logo.svg` è la cornice personale: un esagono aperto in basso, con la scritta RickyMandich alla base e il centro vuoto. In quel vuoto ogni sito mette il proprio simbolo: il risultato è il logo vero e proprio del sito.
+
+`public/future-main-logo.svg` è la stessa cornice con **Hexmire**, il nome d'arte che entrerà in uso a luglio. Non è ancora usata da nessun sito.
 
 ### Come viene usato
 
@@ -38,6 +40,10 @@ Siti che lo usano: unlimiteddb, calendario-cavalcalupi, foto, phandalverse.
 - gli id interni hanno prefisso `mx-`, per non scontrarsi con quelli dei simboli;
 - i siti vedono una modifica solo alla build successiva: conviene aggiornare anche le loro copie di riserva.
 
-### Passaggio a hexmire.dev
+### Passaggio a Hexmire (luglio, alla scadenza del dominio)
 
-Il dominio si sposterà su `hexmire.dev`. A quel punto va aggiornato il valore di `LOGO_URL` nel Dockerfile di ogni sito (o va lasciato un redirect da `mandich.dev/main-logo.svg`: il download lo segue).
+Invece di rinnovare `mandich.dev` si passa a `hexmire.dev`:
+
+1. rinominare `future-main-logo.svg` in `main-logo.svg`;
+2. aggiornare `LOGO_URL` nel Dockerfile di ogni sito (il vecchio dominio non risponderà più, quindi niente redirect);
+3. copiare la nuova cornice in `docker/icons/main-logo.svg` di ogni sito e rilanciare la build.
