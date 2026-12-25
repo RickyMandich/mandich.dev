@@ -34,10 +34,10 @@ services:
       - app
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.mandich.dev.rule=Host(`mandich.dev`)"
-      - "traefik.http.routers.mandich.dev.entrypoints=websecure"
-      - "traefik.http.routers.mandich.dev.tls.certresolver=letsencrypt"
-      - "traefik.http.services.mandich.dev.loadbalancer.server.port=80"
+      - "traefik.http.routers.mandich-dev.rule=Host(`mandich.dev`)"
+      - "traefik.http.routers.mandich-dev.entrypoints=websecure"
+      - "traefik.http.routers.mandich-dev.tls.certresolver=letsencrypt"
+      - "traefik.http.services.mandich-dev.loadbalancer.server.port=80"
       - "traefik.docker.network=proxy"
 
   db:
