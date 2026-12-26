@@ -6,3 +6,7 @@
 - [ ] A luglio: passare a hexmire.dev (vedi README)
 - [x] Immagine costruita su GitHub e scaricata dalla VM (`implementationPlan-V-buildSuGithub.md`)
 - [ ] Sul server: seguire «Da fare sulla VM» del piano e verificare il primo deploy
+
+## Test e notifiche
+- [x] Test prima della build e notifiche Telegram di test e build
+- [ ] Aggiungere i secret `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` e aggiornare `deploy-image.sh` sul server

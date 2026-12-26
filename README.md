@@ -17,7 +17,7 @@ composer run dev
 
 Servizi di `docker-compose.yml`: `app` (PHP-FPM), `nginx` (dietro Traefik), `db` (MariaDB) e `worker` (code). `app` e `worker` usano la stessa immagine.
 
-**Deploy.** Il push su `main` lancia `.github/workflows/deploy.yml`: il job `build` compila l'immagine su GitHub e la pubblica su `ghcr.io/rickymandich/mandich.dev` (tag `main` e `sha-<commit>`); il job `deploy` esegue via SSH (secret `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY`) `/home/ubuntu/scripts/deploy-image.sh mandich.dev main` (lo script vive sul server, non nel repository). La VM non compila nulla: fa `git pull`, scarica l'immagine, `up -d` ed esegue gli hook in `deploy/` (`pre-deploy.sh`: cartella `public/build`; `post-deploy.sh`: `migrate --force`, `queue:restart`, riavvio di nginx). I push che toccano solo file `.md` non fanno deploy. Se il nuovo container non diventa sano, l'immagine precedente resta disponibile con il tag `:previous`. Lo script non invia notifiche Telegram. Build a mano sul server, in emergenza: `docker compose build && docker compose up -d`.
+**Deploy.** Il push su `main` lancia `.github/workflows/deploy.yml`: il job `build` compila l'immagine su GitHub e la pubblica su `ghcr.io/rickymandich/mandich.dev` (tag `main` e `sha-<commit>`); il job `deploy` esegue via SSH (secret `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY`) `/home/ubuntu/scripts/deploy-image.sh mandich.dev main` (lo script vive sul server, non nel repository). La VM non compila nulla: fa `git pull`, scarica l'immagine, `up -d` ed esegue gli hook in `deploy/` (`pre-deploy.sh`: cartella `public/build`; `post-deploy.sh`: `migrate --force`, `queue:restart`, riavvio di nginx). I push che toccano solo file `.md` non fanno deploy. Se il nuovo container non diventa sano, l'immagine precedente resta disponibile con il tag `:previous`. Le notifiche sono descritte in «Test, build e notifiche». Build a mano sul server, in emergenza: `docker compose build && docker compose up -d`.
 
 ## Il logo con il buco: `/main-logo.svg`
 
@@ -53,3 +53,9 @@ Invece di rinnovare `mandich.dev` si passa a `hexmire.dev`:
 1. rinominare `future-main-logo.svg` in `main-logo.svg`;
 2. aggiornare `LOGO_URL` nel Dockerfile di ogni sito (il vecchio dominio non risponderà più, quindi niente redirect);
 3. copiare la nuova cornice in `docker/icons/main-logo.svg` di ogni sito e rilanciare la build.
+
+## Test, build e notifiche
+
+- Il workflow di deploy esegue in ordine `test` (`composer test` su PHP 8.2), `build` e `deploy`: se un passo fallisce i successivi non partono.
+- `test` e `build` mandano su Telegram inizio, successo ed errore con `.github/notify.sh`. Servono i secret della repo `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` (senza, i messaggi vengono saltati).
+- Le notifiche del deploy (inizio, riuscito, fallito con vecchia versione online, sito down) le manda `~/scripts/deploy-image.sh` sul server, che legge `~/scripts/telegram.env`.
