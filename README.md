@@ -13,6 +13,12 @@ php artisan migrate
 composer run dev
 ```
 
+## Produzione e deploy
+
+Servizi di `docker-compose.yml`: `app` (PHP-FPM), `nginx` (dietro Traefik), `db` (MariaDB) e `worker` (code). `app` e `worker` usano la stessa immagine.
+
+**Deploy.** Il push su `main` lancia `.github/workflows/deploy.yml`: il job `build` compila l'immagine su GitHub e la pubblica su `ghcr.io/rickymandich/mandich.dev` (tag `main` e `sha-<commit>`); il job `deploy` esegue via SSH (secret `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY`) `/home/ubuntu/scripts/deploy-image.sh mandich.dev main` (lo script vive sul server, non nel repository). La VM non compila nulla: fa `git pull`, scarica l'immagine, `up -d` ed esegue gli hook in `deploy/` (`pre-deploy.sh`: cartella `public/build`; `post-deploy.sh`: `migrate --force`, `queue:restart`, riavvio di nginx). I push che toccano solo file `.md` non fanno deploy. Se il nuovo container non diventa sano, l'immagine precedente resta disponibile con il tag `:previous`. Lo script non invia notifiche Telegram. Build a mano sul server, in emergenza: `docker compose build && docker compose up -d`.
+
 ## Il logo con il buco: `/main-logo.svg`
 
 ### A cosa serve

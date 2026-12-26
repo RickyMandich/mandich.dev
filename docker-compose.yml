@@ -1,6 +1,7 @@
 services:
   app:
     build: .
+    image: ghcr.io/rickymandich/mandich.dev:main
     container_name: mandich.dev_app
     restart: unless-stopped
     volumes:
@@ -60,7 +61,7 @@ services:
       start_period: 10s
 
   worker:
-    build: .
+    image: ghcr.io/rickymandich/mandich.dev:main
     container_name: mandich.dev_worker
     restart: unless-stopped
     command: supervisord -c /etc/supervisor/worker.conf
